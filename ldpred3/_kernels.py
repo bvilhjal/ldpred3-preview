@@ -2883,6 +2883,12 @@ class _LockstepBlockSweep:
         else:
             self.order = np.arange(len(lr8), dtype=np.int64)
             self.bounds = np.array([0, len(lr8)], dtype=np.int64)
+        # Start each bin's next sweep at the blocks most likely still in RAM.
+        # Only independent blocks change order. SNPs within a block and the
+        # final reduction over block indices keep their original order.
+        self._next_order = np.empty_like(self.order)
+        for a, b in zip(self.bounds[:-1], self.bounds[1:]):
+            self._next_order[a:b] = self.order[a:b][::-1]
         r_max = int(ranks.max())
         nbins = self.bounds.shape[0] - 1
         # Each parallel bin owns its failure flags; reduce after all bins join.
@@ -2942,6 +2948,7 @@ class _LockstepBlockSweep:
                active, sparse, allow_jump_sign, n_const, n0, resync, self.nb,
                self.gv, slab_w, mean_mode, lr8_flags, rkeys, self.order,
                self.bounds, self.s32_arena, self.row_arena, failed, traits, self.slots)
+        self.order, self._next_order = self._next_order, self.order
         failed = np.any(failed, axis=0)
         for ch in range(self.n_chains):
             if not active[ch] or errors[ch] is not None:
