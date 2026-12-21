@@ -33,4 +33,16 @@ For a small target, add `--ld-prefix panel` to both commands to estimate LD
 from a larger PLINK panel matched to the GWAS ancestry. Run `ldpred3 --help`
 for more options.
 
+## Tests
+
+From the repository directory, run the tests on synthetic data.
+
+```bash
+python -m pip install ".[test]"
+python -m pytest -q
+```
+
+To include the Rust tests, first install the optional backend with
+`python -m pip install ./native` (Rust 1.98 or newer).
+
 [MIT license](LICENSE)

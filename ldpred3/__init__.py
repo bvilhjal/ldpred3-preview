@@ -2,7 +2,7 @@
 
 import importlib
 
-__version__ = "0.11.31+preview.2"
+__version__ = "0.11.31+preview.3"
 
 # public name -> submodule it lives in
 _EXPORTS = {
