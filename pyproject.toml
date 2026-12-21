@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ldpred3"
+dynamic = ["version"]
+description = "Bayesian polygenic scoring from GWAS summary statistics and genotypes"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Bjarni Vilhjálmsson" }]
+dependencies = ["numpy>=1.21", "allelign>=0.1.0,<0.4", "pldsc>=0.1.5,<0.2"]
+
+[project.optional-dependencies]
+fast = ["numba>=0.59", "threadpoolctl>=3", "scipy>=1.7"]
+threads = ["threadpoolctl>=3"]
+viprs = ["zarr>=2.16,<3", "numcodecs", "scipy>=1.7"]
+
+[project.scripts]
+ldpred3 = "ldpred3.cli:main"
+
+[tool.setuptools]
+packages = ["ldpred3"]
+
+[tool.setuptools.dynamic]
+version = { attr = "ldpred3.__version__" }

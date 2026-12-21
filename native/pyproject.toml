@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "ldpred3-rust"
+dynamic = ["version"]
+description = "Native dense and low-rank LD sweeps for LDpred3"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["numpy>=1.20"]
+
+[tool.maturin]
+locked = true
